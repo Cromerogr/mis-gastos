@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis gastos</title>
+<style>
+  /* Colores principales, con versión para modo oscuro */
+  :root { --fondo:#e8f1ee; --panel:#fff; --texto:#14332d; --verde:#12806a; --rojo:#c0364a; --pista:#d5e5e0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo:#0f1f1c; --panel:#172e29; --texto:#e6f3ef; --verde:#37b89a; --rojo:#ff7b8c; --pista:#2a4640; color-scheme:dark; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:20px; font-family:"Trebuchet MS",sans-serif; background:var(--fondo); color:var(--texto); }
+  main { max-width:480px; margin:auto; }
+  section, form { background:var(--panel); border-radius:14px; padding:16px; margin-bottom:14px; }
+  label { display:block; margin-bottom:10px; }
+  input, button { font:inherit; padding:10px; border-radius:8px; border:2px solid var(--pista); background:transparent; color:inherit; }
+  input { width:100%; margin-top:4px; }
+  button { cursor:pointer; }
+  .principal { width:100%; background:var(--verde); color:var(--panel); border-color:var(--verde); }
+  #restante { font-size:2.4rem; margin:4px 0; }
+  .pista { height:12px; background:var(--pista); border-radius:6px; overflow:hidden; }
+  .barra { height:100%; background:var(--verde); transition:width .4s; }
+  .fila { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:12px 0 4px; overflow-wrap:anywhere; }
+  .excedido { color:var(--rojo); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mis gastos</h1>
+
+  <!-- Resumen: presupuesto y dinero disponible -->
+  <section>
+    <label>Mi presupuesto ($)
+      <input id="presupuesto" type="number" min="0" step="0.01" value="1000">
+    </label>
+    <div>Me queda</div>
+    <p id="restante"></p>
+    <div class="pista"><div id="usado" class="barra"></div></div>
+  </section>
+
+  <!-- Formulario para registrar un gasto -->
+  <form id="formulario">
+    <label>¿En qué gasté?
+      <input id="concepto" required maxlength="40" placeholder="Ej. Transporte">
+    </label>
+    <label>¿Cuánto? ($)
+      <input id="monto" type="number" min="0.01" step="0.01" required>
+    </label>
+    <button class="principal">Agregar gasto</button>
+  </form>
+
+  <!-- Aquí se dibuja la lista de gastos -->
+  <section id="lista"></section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
